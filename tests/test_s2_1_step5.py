@@ -10,7 +10,7 @@ from pathlib import Path
 README = Path("README.md")
 INSTALL_COMMAND = (
     "curl -fsSL https://raw.githubusercontent.com/daveonche/orcha/"
-    "v2.0.11/scripts/install.sh | bash"
+    "v2.0.12/scripts/install.sh | bash"
 )
 
 

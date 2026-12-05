@@ -117,7 +117,7 @@ def test_piped_execution_reaches_main(sandbox, git_stub):
     assert lines[:2] == ["rev-parse", "--is-inside-work-tree"]
     assert lines[2:4] == ["rev-parse", "--show-toplevel"]
     assert lines[4] == "clone"
-    assert "--branch" in lines and "v2.0.11" in lines
+    assert "--branch" in lines and "v2.0.12" in lines
 
 
 def test_installer_completes_with_documented_prerequisites(sandbox, git_stub):

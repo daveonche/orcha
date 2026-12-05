@@ -21,7 +21,7 @@
 set -euo pipefail
 
 readonly DEFAULT_REPO_URL="https://github.com/daveonche/orcha.git"
-readonly DEFAULT_REF="v2.0.11"
+readonly DEFAULT_REF="v2.0.12"
 # Known-legacy ai-assistant remote URLs from before the repository
 # renames: ai_assistant.git (original name) and dev-orchestrator.git
 # (previous name). Matched exactly in update mode and rewritten to
@@ -87,8 +87,8 @@ existing value is left untouched with a warning. Unset anytime with:
   git config --unset core.hooksPath
 
 Examples:
-  curl -fsSL https://raw.githubusercontent.com/daveonche/orcha/v2.0.11/scripts/install.sh | bash
-  curl -fsSL https://raw.githubusercontent.com/daveonche/orcha/v2.0.11/scripts/install.sh | bash -s -- --ref v1.0.0
+  curl -fsSL https://raw.githubusercontent.com/daveonche/orcha/v2.0.12/scripts/install.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/daveonche/orcha/v2.0.12/scripts/install.sh | bash -s -- --ref v1.0.0
   ./scripts/install.sh --dry-run
   ./scripts/install.sh --ref v1.0.0 --debug
 EOF
