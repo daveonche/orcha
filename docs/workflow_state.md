@@ -2,9 +2,9 @@
 
 Last updated: 2026-12-05
 
-- Task: resume the post-scaffolding chain from its ready prompt (release v2.0.11 shipped).
-- Last completed: release auto ran OK (tag v2.0.11 at commit 448eb7b, pushed to origin; shipped the restored test command ab325fb and the announcement rule 1722c74).
-- Next: resume $workflows-post-scaffolding-chain (switch to /ask, reply ready, then pick a phase command).
-- Reload to resume: docs/workflow_state.md.
+- Task: add a streaming repetition circuit breaker for aider and keep its build-time patches maintainable.
+- Last completed: pytest passed 355 tests with the patch scripts renamed to edit_format_rules_patch.py and repetition_guard_patch.py and the Dockerfile COPY lines updated to match.
+- Next: verify the image build (docker build of .agent/Dockerfile.aider with the patch/ build context), then resume $incident-response or $workflows-post-scaffolding-chain.
+- Reload to resume: docs/workflow_state.md, .agent/Dockerfile.aider, tests/test_repetition_guard.py.
 
 
