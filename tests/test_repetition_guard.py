@@ -28,20 +28,19 @@ def _load_guard_module() -> types.ModuleType:
     return _load_module("repetition_guard", PATCH_DIR / "repetition_guard.py")
 
 
-def _load_guard_patch_module() -> types.ModuleType:
+def _load_guard_installer_module() -> types.ModuleType:
     return _load_module(
-        "repetition_guard_patch", PATCH_DIR / "repetition_guard_patch.py"
+        "install_repetition_guard", PATCH_DIR / "install_repetition_guard.py"
     )
 
 
 def test_dockerfile_copies_patch_scripts():
     text = DOCKERFILE.read_text(encoding="utf-8")
     assert (
-        "COPY patch/edit_format_rules_patch.py /tmp/aider-patch-edit-format-rules.py"
-        in text
+        "COPY patch/edit_format_rules.py /tmp/aider-patch-edit-format-rules.py" in text
     )
     assert (
-        "COPY patch/repetition_guard_patch.py patch/repetition_guard.py /tmp/aider-patch/"
+        "COPY patch/install_repetition_guard.py patch/repetition_guard.py /tmp/aider-patch/"
         in text
     )
     assert "RUN python3 - <<'PYEOF'" not in text
@@ -49,8 +48,8 @@ def test_dockerfile_copies_patch_scripts():
 
 def test_patch_scripts_exist_and_compile():
     for name in (
-        "edit_format_rules_patch.py",
-        "repetition_guard_patch.py",
+        "edit_format_rules.py",
+        "install_repetition_guard.py",
         "repetition_guard.py",
     ):
         path = PATCH_DIR / name
@@ -187,14 +186,14 @@ def test_close_completion_stream_closes_nested_handles():
     assert "response" in closed
 
 
-def test_guard_patch_applies_cleanly_and_idempotently(tmp_path, capsys):
+def test_guard_installer_applies_cleanly_and_idempotently(tmp_path, capsys):
     if not VENV_BASE_CODER.is_file():
         pytest.skip("container /venv base_coder.py not present on host")
     shutil.copy2(VENV_BASE_CODER, tmp_path / "base_coder.py")
-    guard_patch = _load_guard_patch_module()
+    guard_installer = _load_guard_installer_module()
 
-    guard_patch.install_guard(tmp_path)
-    guard_patch.patch_base_coder(tmp_path)
+    guard_installer.install_guard(tmp_path)
+    guard_installer.patch_base_coder(tmp_path)
     out = capsys.readouterr().out
     assert "repetition_guard.py: installed" in out
     for label in (
@@ -221,7 +220,7 @@ def test_guard_patch_applies_cleanly_and_idempotently(tmp_path, capsys):
         "exec",
     )
 
-    guard_patch.install_guard(tmp_path)
-    guard_patch.patch_base_coder(tmp_path)
+    guard_installer.install_guard(tmp_path)
+    guard_installer.patch_base_coder(tmp_path)
     out = capsys.readouterr().out
     assert "already-patched" in out

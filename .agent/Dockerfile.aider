@@ -415,7 +415,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 # with reminder="user", base_coder.py appends the same rules to the final
 # user message, which clients surface verbatim. The rules remain in the main
 # system prompt; only the duplicate user-message copy is removed.
-COPY patch/edit_format_rules_patch.py /tmp/aider-patch-edit-format-rules.py
+COPY patch/edit_format_rules.py /tmp/aider-patch-edit-format-rules.py
 RUN python3 /tmp/aider-patch-edit-format-rules.py && \
     rm -f /tmp/aider-patch-edit-format-rules.py
 
@@ -424,8 +424,8 @@ RUN python3 /tmp/aider-patch-edit-format-rules.py && \
 # aider's base_coder.py, closes the upstream LiteLLM stream, and returns to
 # the prompt without applying partial edits. Disable with
 # AIDER_REPETITION_GUARD=0. Fail closed if any anchor changes upstream.
-COPY patch/repetition_guard_patch.py patch/repetition_guard.py /tmp/aider-patch/
-RUN python3 /tmp/aider-patch/repetition_guard_patch.py && \
+COPY patch/install_repetition_guard.py patch/repetition_guard.py /tmp/aider-patch/
+RUN python3 /tmp/aider-patch/install_repetition_guard.py && \
     rm -rf /tmp/aider-patch
 
 # ---- Layer E: runtime configuration ----------------------------------------
