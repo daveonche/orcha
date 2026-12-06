@@ -58,11 +58,14 @@ First, ensure correct mode: lead with the identity sentence above, then ask the 
    [BRAND_INITIALS] when a monogram pattern is chosen). Never assume the
    application type or the brand — confirm both.
 
-Then present the findings list, filled only from files the user named or
-that were added this session — never from transcript recall:
+Then read the copies already in context and verify each with a verbatim
+quote of a distinctive line (heading, sentinel, or unique phrase) from it —
+never ask the user to name or confirm loaded files (Critical Rule 3) — and
+present the findings list, filled only from that quote scan, never from
+transcript recall:
 
 ```text
-I have found in the context:
+I have found in the context (per quote scan):
 ✓/✗ Framework detection procedure in .agent/workflows/core/framework-detection/SKILL.md
 ✓/✗ Framework spec in [filename]
 ✓/✗ Loaded references in [filenames]

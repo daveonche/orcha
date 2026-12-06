@@ -20,17 +20,17 @@ Say EXACTLY: "To proceed with story analysis:
 Read `.agent/workflows/planning/story-analysis/references/gotchas.md` before starting.
 
 [STEP 1] Context Verification
-Ask the user: "Is sprint story S<X.Y> currently loaded in your context? If yes, name the file. (Y/N)" — do not assess context contents yourself (Critical Rule 3).
+Read the copies already in context and verify the sprint story with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3).
 
 Present EXACTLY:
 ```text
-I have found in the context:
+I have found in the context (per quote scan):
 ✓/✗ Sprint story S<X.Y> in [filename]
 ```
 
-Fill ✓/✗ only from the file the user named or that was added this session — never from transcript recall (Critical Rule 3). If the story is missing or unclear, ask the user to provide the path.
+Fill ✓/✗ only from the quote scan above — never from transcript recall (Critical Rule 3). If the story is missing or unclear, first emit a bounded listing of its expected directory (for example `git --no-pager ls-files docs/sprints/`) to locate the actual path, then ask the user to add it with `/read-only`.
 
-[STOP - If the story is missing, wait for the user to provide it]
+[STOP - If the story is missing, wait for the user to add it]
 
 [STEP 2] Present the story details:
 

@@ -38,7 +38,7 @@ Track workflow state with this checklist. Update it as each step completes, and 
 When `#ci-pipeline-status` is seen, respond with the checklist state: completed steps marked `[x]`, the current step marked `[ ]` with a one-line note, and the next action. Never advance the workflow, skip steps, or change state.
 
 [STEP 1] Context Verification
-Ask the user: "Are the CI/CD workflow files, the CI/CD conventions reference, the test suite entry points, the branching strategy, and the deployment targets currently loaded in your context? If yes, name them. (Y/N)" — do not assess context contents yourself (Critical Rule 3). Required items:
+Read the copies already in context and verify each required file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). Items that are facts rather than files (test entry points, branching strategy, deployment targets) come from the user's statements this session. Required items:
 1. CI/CD workflow files (`.github/workflows/*.yml`/`*.yaml`), when any exist
 2. The conventions reference `.agent/specs/references/ci-cd-best-practices.md` — REQUIRED: it is the delta ruleset every audit and edit follows
 3. Test suite entry points (how tests run in CI)
@@ -55,7 +55,7 @@ I have found in the context:
 ✓ Deployment targets in [details or "No deployment stages planned"]
 ```
 
-[STOP - If any essential items are missing, list them and wait. If the conventions reference is missing, request it with `/read-only .agent/specs/references/ci-cd-best-practices.md` and wait — no audit or edit proceeds without it. If no workflow files exist, this run takes the from-scratch design path in [STEP 2]; confirm the project has at least a smoke test before proceeding — a pipeline that only builds without testing provides limited value.]
+[STOP - If any essential items are missing, first emit a bounded listing of the item's expected location (for example `git --no-pager ls-files .github/workflows/` for the workflow files) to locate the actual path, then ask the user to add it with `/read-only` and wait. If the conventions reference is missing, request it with `/read-only .agent/specs/references/ci-cd-best-practices.md` and wait — no audit or edit proceeds without it. If no workflow files exist, this run takes the from-scratch design path in [STEP 2]; confirm the project has at least a smoke test before proceeding — a pipeline that only builds without testing provides limited value.]
 
 [STEP 2] Pipeline Audit or Architecture Design
 

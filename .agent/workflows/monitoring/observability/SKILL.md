@@ -39,7 +39,7 @@ Track workflow state with this checklist. Update it as each step completes, and 
 When `#observability-status` is seen, respond with the checklist state: completed steps marked `[x]`, the current step marked `[ ]` with a one-line note, and the next action. Never advance the workflow, skip steps, or change state.
 
 [STEP 1] Context Verification
-Ask the user: "Are the services to monitor, current performance expectations, the monitoring platform details, any existing instrumentation, and the team's on-call availability currently loaded in your context? If yes, name them. (Y/N)" — do not assess context contents yourself (Critical Rule 3). Required items:
+Read the copies already in context and verify each required file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). Items that are facts rather than files (services, performance expectations, platform choice, on-call availability) come from the user's statements this session. Required items:
 1. Services to monitor and their user-facing functionality
 2. Current uptime/performance expectations (or staging performance data for a first deployment)
 3. Monitoring platform details (self-hosted or SaaS), when chosen
@@ -56,7 +56,7 @@ I have found in the context:
 ✓ On-call availability in [details]
 ```
 
-[STOP - If any essential items are missing, list them and wait. If no monitoring platform exists, ask the user whether to select one for the stack or defer this workflow.]
+[STOP - If any essential items are missing, first emit a bounded listing of the item's expected location (for example `git --no-pager ls-files docs/operations/` for existing observability artifacts) to locate the actual path, then ask the user to add it with `/read-only` and wait. If no monitoring platform exists, ask the user whether to select one for the stack or defer this workflow.]
 
 [STEP 2] SLIs and SLOs
 

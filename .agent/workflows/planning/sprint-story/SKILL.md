@@ -28,23 +28,23 @@ Do not proceed until user replies with "ready". DO NOT proceed with STEP 1 below
 
 Read `.agent/workflows/planning/sprint-story/references/gotchas.md` before starting.
 
-[STEP 1] Verify the four essential context items with the user. Do not assess the context yourself - ask the user to answer Y/N for each item:
+[STEP 1] Verify the four essential context items. Read the copies already in context and verify each required file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). Required items:
 1. Project requirements list
 2. Previous sprint's user stories (MUST be provided as a file path or `/read-only` content - do not assume Sprint 1)
 3. Implementation status report with prioritized features
 4. Technology stack information
 
-Ask:
+Fill the findings list below only from the quote scan above — never from transcript recall:
 ```
-Please confirm which of these are available in context (Y/N for each):
-1. Project requirements list? (Y/N)
-2. Previous sprint's user stories, provided as a file path or `/read-only` content? (Y/N)
-3. Implementation status report with prioritized features? (Y/N)
-4. Technology stack information? (Y/N)
+I have found in the context (per quote scan):
+✓/✗ Project requirements list in [filename]
+✓/✗ Previous sprint's user stories in [filename]
+✓/✗ Implementation status report in [filename]
+✓/✗ Technology stack information in [filename]
 ```
 
 [STOP]
-Wait for the user's Y/N answers. For every N, first emit a bounded listing of the item's expected location (for example `git --no-pager ls-files docs/sprints/` for the previous sprint stories) to locate the actual path, then ask the user to add the missing item using the `/read-only` command with that path, then re-ask that item's Y/N question. Do not proceed until all four items are confirmed Y.
+For every ✗, first emit a bounded listing of the item's expected location (for example `git --no-pager ls-files docs/sprints/` for the previous sprint stories) to locate the actual path, then ask the user to add the missing item using the `/read-only` command with that path, then re-run the quote scan for that item. Do not proceed until all four items are confirmed present.
 
 [STEP 2] Ask for sprint number:
 ```

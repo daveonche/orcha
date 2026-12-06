@@ -7,7 +7,7 @@
 When asked to revise requirements:
 
 1. Review Current Requirements
-   - Ask the user: "Are the project requirements currently loaded in your context? If yes, name the file. (Y/N)" — do not assess context contents yourself (Critical Rule 3). If the user answers N, ask them to provide the requirements file and wait.
+   - Read the copies already in context and verify the requirements file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). If it is missing, first emit a bounded listing of its expected directory (for example `git --no-pager ls-files docs/requirements/`) to locate the actual path, then ask the user to add it with `/read-only` and wait.
 
 2. Present Current Requirements
    - Display all requirements with reference numbers

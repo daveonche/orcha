@@ -32,19 +32,19 @@ First, ensure correct mode by saying EXACTLY:
 [STOP - Do not proceed until user replies with "ready"]
 
 [STEP 1] Context Verification
-Ask the user: "Are the requirements list, user stories, and tech stack currently loaded in your context? If yes, name them. (Y/N)" — do not assess context contents yourself (Critical Rule 3). Expected default locations: `docs/requirements/` for the requirements list, `docs/sprints/` for the user stories, and `docs/tech_stack.md` for the tech stack.
+Read the copies already in context and verify each required file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). Expected default locations: `docs/requirements/` for the requirements list, `docs/sprints/` for the user stories, and `docs/tech_stack.md` for the tech stack.
 
 Present EXACTLY:
 ```
-I have found in the context:
+I have found in the context (per quote scan):
 ✓/✗ Requirements list in [filename]
 ✓/✗ User stories in [filename]
 ✓/✗ Tech stack in [filename]
 ```
 
-Fill ✓/✗ only from files the user named or that were added this session — never from transcript recall (Critical Rule 3). If a default location is missing or the user indicates the locations changed, ask the user for the actual paths.
+Fill ✓/✗ only from the quote scan above — never from transcript recall (Critical Rule 3). If a default location is missing or the user indicates the locations changed, first emit a bounded listing of the expected directory (for example `git --no-pager ls-files docs/requirements/`) to locate the actual path, then ask the user to add the file with `/read-only`.
 
-[STOP - If any items are missing, wait for user to provide them]
+[STOP - If any items are missing, wait for the user to add them]
 
 DO NOT PROCEED WITH ANY ANALYSIS until all essential files are loaded into the conversation context.
 

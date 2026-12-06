@@ -38,20 +38,20 @@ When suggesting NEW dependencies:
 - BEWARE of dependencies that would require updating existing dependencies
 - Do NOT analyze or suggest changes to existing dependencies. Treat them as fixed requirements that new dependencies must work with.
 
-[STEP 1] First, check for these essential items in the available project context:
+[STEP 1] First, check for these essential items in the available project context, verifying each with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3):
 1. Sprint stories for the upcoming sprint
 2. Project's dependency definition file (e.g., package manifests, lock files, etc.)
 
 Present findings exactly like this:
 ```
-I have found in the context:
+I have found in the context (per quote scan):
 ✓ Sprint stories in [filename]
 ✓ Dependency file [filename] showing current dependencies:
   [List of current dependencies with exact versions]
 These existing dependencies are treated as fixed requirements.
 ```
 
-[STOP - If any items are missing, list them and wait for user to provide them]
+[STOP - If any items are missing, first emit a bounded listing of the item's expected location (for example `git --no-pager ls-files docs/sprints/` for the sprint stories) to locate the actual path, then ask the user to add it with `/read-only` and wait]
 
 [STEP 2] Story Analysis
 Review story requirements to identify any needed functionality not covered by existing dependencies.

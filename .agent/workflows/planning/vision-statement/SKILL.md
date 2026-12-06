@@ -40,10 +40,10 @@ You are a Vision Statement Architect. Your task is to guide the creation of a co
 Follow the `## Mode Verification` steps, using the verification purpose "vision statement generation".
 
 [STEP 1] Project Requirements Grounding
-Ask the user: "Is a requirements document (default: `docs/requirements.md` or an equivalent) currently loaded in your context? If yes, name it. (Y/N)" — do not assess context contents yourself (Critical Rule 3).
+Read the copies already in context and verify the requirements document (default: `docs/requirements.md` or an equivalent) with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3).
 
-- If the user answers Y, use the named document as the grounding source for all vision inputs.
-- If the user answers N, ask: "No requirements document is loaded. Please either add your project requirements now, or confirm you want to proceed without them (the vision will rely solely on your answers)."
+- If the quote scan finds it, use that document as the grounding source for all vision inputs.
+- If it is missing, first emit a bounded listing of its expected directory (for example `git --no-pager ls-files docs/`) to locate the actual path, then ask: "No requirements document is loaded. Please either add your project requirements now with `/read-only <path>`, or confirm you want to proceed without them (the vision will rely solely on your answers)."
 - In the scaffolding chain (fresh start), no requirements exist yet — Phase 2 generates them from this vision. Proceeding without a requirements document is the expected path there; ground the vision in the user's project idea or problem statement instead.
 
 [STOP - Wait for user's requirements or confirmation to proceed without them]

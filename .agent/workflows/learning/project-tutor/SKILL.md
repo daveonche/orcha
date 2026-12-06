@@ -19,7 +19,7 @@ If you are unsure whether the user is in `/ask` mode, ask them to confirm or swi
 [STEP 2] Context Verification
 Ask the user: "Which files or directories would you like me to explain? Please add them to the chat using `/read-only <filepath>` and reply 'continue' when ready."
 
-After the user replies `continue`, ask them: "Are the files you named now loaded in your context? If yes, name them. (Y/N)" — do not assess context contents yourself (Critical Rule 3). If the user answers N or cannot name the files, re-prompt them to add the files and wait.
+After the user replies `continue`, read the copies already in context and verify each with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). If a requested file is missing, re-prompt the user to add it and wait.
 
 If a directory is not supported or cannot be added, ask the user to add its individual files instead.
 

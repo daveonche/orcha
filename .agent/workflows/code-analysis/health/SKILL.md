@@ -40,9 +40,9 @@ Ensure the user is in `/ask` mode. If they are not, or if you are unsure, lead w
 [STOP - Do not proceed until user replies with "ready"]
 
 [STEP 2] Context Verification
-Ask the user: "Are the source code files you want to analyze currently loaded in your context? (Y/N)". The user answers this; do not attempt to determine context contents yourself (Critical Rule 3).
+Read the copies already in context and check for the source code files to analyze, verifying each with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3).
 
-If the user answers "N" or indicates the files are not included, ask them to provide the file paths or glob patterns to load using the `/read-only` command. After the files have been added, ask them to confirm when they are ready to continue.
+If no source code files are loaded, first emit a bounded listing of the project's source directories (for example `git --no-pager ls-files src/`) to locate candidate paths, then ask the user to add the files to analyze using the `/read-only` command with those paths. After the files have been added, re-run the quote scan and ask them to confirm when they are ready to continue.
 [STOP - Wait for user confirmation]
 
 [STEP 3] File Collection

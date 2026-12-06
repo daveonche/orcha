@@ -43,8 +43,8 @@ Ask: "How many levels of relationships should we include? Choose (default is Dir
 [STOP - Wait for user response]
 
 [STEP 5] Component Selection
-- Ask the user: "Is the project code for this diagram currently loaded in your context? If yes, name the files. (Y/N)" — do not assess context contents yourself (Critical Rule 3).
-- If the user answers N, ask them to add the relevant files and wait before analyzing the codebase.
+- Read the copies already in context and check for the project code to diagram, verifying each file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3).
+- If no project code is loaded, first emit a bounded listing of the relevant source directories (for example `git --no-pager ls-files src/`) to locate candidate paths, then ask the user to add the relevant files with `/read-only` and wait before analyzing the codebase.
 - Analyze codebase from entry point
 - List discovered components at chosen depth
 - Ask: "I found these components. Select numbers to exclude any that aren't relevant:

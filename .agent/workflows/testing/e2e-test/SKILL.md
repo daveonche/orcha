@@ -43,7 +43,7 @@ Track workflow state with this checklist. Update it as each step completes, and 
 When `#e2e-test-status` is seen, respond with the checklist state: completed steps marked `[x]`, the current step marked `[ ]` with a one-line note, and the next action. Never advance the workflow, skip steps, or change state.
 
 [STEP 1] Context Verification
-Ask the user: "Are the sprint stories, the story steps reports for this sprint's stories, the dependency definition file, the E2E tooling config, and any existing E2E tests currently loaded in your context? If yes, name them. (Y/N)" — do not assess context contents yourself (Critical Rule 3). Required items:
+Read the copies already in context and verify each required file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). Required items:
 1. Sprint stories (`docs/sprints/sprint_[number]_stories.md`)
 2. Story steps reports for this sprint's stories (`docs/analysis/S<X.Y>-story-steps.md`) — the source of acceptance criteria
 3. Project's dependency definition file (e.g., `package.json`)

@@ -44,9 +44,9 @@ Assign an incident ID (`INC-YYYYMMDD` plus a short slug, e.g., `INC-20261005-che
 2. When it was first noticed, and any evidence of when it actually began
 3. Which service(s) and what user-facing functionality are affected
 4. Current impact evidence: alerts firing, dashboard links, error rates, user reports
-5. Whether `docs/operations/` artifacts exist (runbooks, on-call rotation, SLOs) — if yes, name them
+5. Whether `docs/operations/` artifacts exist (runbooks, on-call rotation, SLOs)
 
-Do not assess context contents yourself (Critical Rule 3) — the user names what is available. Missing runbooks or on-call info do not block the workflow; record them as gaps for the postmortem. If the incident is already resolved and only the postmortem remains, say so at this step — intake records the known facts, then the workflow proceeds to STEP 5 with the timeline reconstructed from records.
+Read the copies already in context and verify each `docs/operations/` artifact with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). Missing runbooks or on-call info do not block the workflow; record them as gaps for the postmortem. If the incident is already resolved and only the postmortem remains, say so at this step — intake records the known facts, then the workflow proceeds to STEP 5 with the timeline reconstructed from records.
 
 [STOP - Wait for the incident description and impact evidence before triage. An incident with no impact evidence is a bug report, not an incident — say so and redirect.]
 

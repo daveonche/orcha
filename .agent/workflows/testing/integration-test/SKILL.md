@@ -43,7 +43,7 @@ Track workflow state with this checklist. Update it as each step completes, and 
 When `#integration-test-status` is seen, respond with the checklist state: completed steps marked `[x]`, the current step marked `[ ]` with a one-line note, and the next action. Never advance the workflow, skip steps, or change state.
 
 [STEP 1] Context Verification
-Ask the user: "Are the story steps report, sprint story, the implementation files for all of the story's steps, the dependency definition file, the test runner config, and any existing integration tests currently loaded in your context? If yes, name them. (Y/N)" — do not assess context contents yourself (Critical Rule 3). Required items:
+Read the copies already in context and verify each required file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). Required items:
 1. Story steps report (`docs/analysis/S<X.Y>-story-steps.md`)
 2. Sprint story (`docs/sprints/sprint_[number]_stories.md`)
 3. Implementation files for ALL of the story's implemented steps

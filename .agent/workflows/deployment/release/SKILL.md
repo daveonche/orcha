@@ -35,7 +35,7 @@ Track workflow state with this checklist. Update it as each step completes, and 
 When `#release-status` is seen, respond with the checklist state: completed steps marked `[x]`, the current step marked `[ ]` with a one-line note, and the next action. Never advance the workflow, skip steps, or change state.
 
 [STEP 1] Context Verification
-Ask the user: "Are the release scope, CI/CD pipeline configuration, deployment/infrastructure configuration, database migration files, monitoring/logging details, and any existing deployment runbooks currently loaded in your context? If yes, name them. (Y/N)" — do not assess context contents yourself (Critical Rule 3). Required items:
+Read the copies already in context and verify each required file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). Items that are facts rather than files (monitoring/logging platform details) come from the user's statements this session. Required items:
 1. Release scope: the sprint stories, release notes, or changelog defining what ships
 2. CI/CD pipeline configuration (e.g., `.github/workflows/ci.yml`)
 3. Deployment/infrastructure configuration (e.g., `Dockerfile`, `compose.yml`, platform or IaC config)
@@ -54,7 +54,7 @@ I have found in the context:
 ✓ Existing runbooks in [filenames or "No existing runbooks found"]
 ```
 
-[STOP - If any essential items are missing, list them and wait. If the release scope is missing, ask the user which sprint stories or changelog define this release. If no staging environment or monitoring platform exists, ask how the user wants to handle verification before proceeding.]
+[STOP - If any essential items are missing, first emit a bounded listing of the item's expected location (for example `git --no-pager ls-files .github/workflows/` for the pipeline configuration) to locate the actual path, then ask the user to add it with `/read-only` and wait. If the release scope is missing, ask the user which sprint stories or changelog define this release. If no staging environment or monitoring platform exists, ask how the user wants to handle verification before proceeding.]
 
 [STEP 2] Pipeline Verification
 

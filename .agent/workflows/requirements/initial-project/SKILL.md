@@ -21,9 +21,9 @@ First, ensure correct mode by saying EXACTLY:
 [STOP - Do not proceed until user replies with "ready"]
 
 [STEP 1] Project Idea Verification
-Ask the user: "Is your project idea or problem statement currently loaded in your context? If yes, name the file. (Y/N)" — do not assess context contents yourself (Critical Rule 3). In the scaffolding chain, the Vision Statement Document (default: `docs/vision/project_vision.md`) from Phase 1 is the expected source; when it exists, treat it as the project idea.
+Read the copies already in context and verify the project idea document with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). In the scaffolding chain, the Vision Statement Document (default: `docs/vision/project_vision.md`) from Phase 1 is the expected source; when it exists, treat it as the project idea.
 
-If the user answers Y, present it:
+If the quote scan finds it, present it:
 ```text
 I found this project idea/problem statement in the context:
 [Display found project idea/problem statement]
@@ -34,7 +34,7 @@ Would you like to:
 3. Provide a different project idea
 ```
 
-If the user answers N, ask:
+If it is missing, first emit a bounded listing of its expected directory (for example `git --no-pager ls-files docs/vision/`) to locate the actual path, then ask:
 "Please provide your project idea or problem statement. If the project has a vision statement (default: `docs/vision/project_vision.md`), add that file — it is the expected source in the scaffolding chain. Otherwise, describe:
 - What problem are you trying to solve?
 - Who is it for?
@@ -181,8 +181,8 @@ First, ensure correct mode by saying EXACTLY:
 [STOP - Do not proceed until user replies with "ready"]
 
 [STEP 1] Context Verification
-Ask the user: "Is the requirements file to modify currently loaded in your context? If yes, name it. (Y/N)" — do not assess context contents yourself (Critical Rule 3).
-If the user answers N, say:
+Read the copies already in context and verify the requirements file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3).
+If it is missing, first emit a bounded listing of its expected directory (for example `git --no-pager ls-files docs/requirements/`) to locate the actual path, then say:
 "Please provide the requirements file to modify."
 
 [STOP - Wait for user to provide requirements if needed]

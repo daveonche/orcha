@@ -54,13 +54,13 @@ Load `references/gotchas.md` before starting `[STEP 1]`.
 
 ### [STEP 1] Verify Required Context
 
-Ask the user: "Are the story steps report, sprint story, dependency context files — and, for a UI/frontend story, the approved frontend design artifact — currently loaded in your context? If yes, name them. (Y/N)" — do not assess context contents yourself (Critical Rule 3). Required items:
+Read the copies already in context and verify each required file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it — never ask the user to name or confirm loaded files (Critical Rule 3). Required items:
 1. The story steps report (`docs/analysis/S<X.Y>-story-steps.md`)
 2. The sprint story (`docs/sprints/sprint_[number]_stories.md`)
 3. Approved dependencies or dependency context from the Dependency Management workflow (`docs/dependencies/S<X.Y>-dependencies.md` when a report was generated)
 4. For UI/frontend stories: the approved design direction and file inventory from Frontend Design (default `docs/architecture/frontend_design.md`); skip this item for non-UI stories
 
-Fill the Context Findings Template from `references/templates.md` only from files the user named or that were added this session — never from transcript recall.
+Fill the Context Findings Template from `references/templates.md` only from the quote scan above — never from transcript recall.
 
 ## Step Requirements (`[STEP 2]`)
 
@@ -126,7 +126,7 @@ Implementation Progress - Story S<X.Y> - Step [number]:
 Use #implement-step S<X.Y> [step-number] to continue
 ```
 
-[STOP - If any items are missing, list them and wait for user to provide them. For a missing frontend design artifact on a UI story, suggest running `$architecture-frontend-design` to generate it]
+[STOP - If any items are missing, first emit a bounded listing of the item's expected location (for example `git --no-pager ls-files docs/analysis/` for the story steps report) to locate the actual path, then ask the user to add it with `/read-only` and wait. For a missing frontend design artifact on a UI story, suggest running `$architecture-frontend-design` to generate it]
 
 ### [STEP 2] Present Step Requirements
 

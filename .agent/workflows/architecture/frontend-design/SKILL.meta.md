@@ -59,8 +59,8 @@ Guides the design and implementation of distinctive, production-grade frontend i
 
 ## Version
 
-- Current Version: 1.1.1
-- Last Updated: 2026-12-05
+- Current Version: 1.1.2
+- Last Updated: 2026-12-06
 - Stability: Experimental
 - Keep metadata synchronized with changes to SKILL.md; update version and date when SKILL.md changes
 

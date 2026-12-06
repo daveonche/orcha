@@ -1,9 +1,9 @@
 # Workflow Session State
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
-- Task: add a proposal and pricing workflow phase distilled from software-tailor-skills (upstream pin afd0b74).
-- Last completed: validated proposal-pricing pack and chain wiring with the pytest suite (355 passed); step changes committed.
+- Task: close the user naming gap in workflow packs with quote scan verification (Critical Rule 3).
+- Last completed: applied quote scan context verification to 26 SKILL.md packs and bumped all 26 meta versions; validated with the pytest suite; step changes committed.
 - Next: $incident-response when an incident is active or a postmortem is due (no queued step).
 - Reload to resume: docs/workflow_state.md.
 
