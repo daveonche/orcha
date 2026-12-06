@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Orcha (Orchestrator Agent) provides developers with a Dockerized, token-optimized environment to launch [aider](https://aider.chat/) via a single .sh script from any local project repository. It solves the problem of inefficient, context-heavy AI coding workflows that waste tokens and lose coherence on complex tasks. By leveraging the integrated [software-dev-prompt-library](https://github.com/codingthefuturewithai/software-dev-prompt-library/tree/main) and an AGENT.md orchestration file, the application enforces SDLC best practices, breaking down large development efforts into atomic, manageable steps. This ensures high-quality, structured outputs while drastically minimizing token usage and reducing API costs.
+Orcha (Orchestration Agent) provides developers with a Dockerized, token-optimized environment to launch [aider](https://aider.chat/) via a single .sh script from any local project repository. It solves the problem of inefficient, context-heavy AI coding workflows that waste tokens and lose coherence on complex tasks. By leveraging the integrated [software-dev-prompt-library](https://github.com/codingthefuturewithai/software-dev-prompt-library/tree/main) and an AGENT.md orchestration file, the application enforces SDLC best practices, breaking down large development efforts into atomic, manageable steps. This ensures high-quality, structured outputs while drastically minimizing token usage and reducing API costs.
 
 ## Target Users
 

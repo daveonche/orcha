@@ -1,4 +1,4 @@
-# Core Requirements for Orcha (Orchestrator Agent)
+# Core Requirements for Orcha (Orchestration Agent)
 
 ## Functional Requirements
 

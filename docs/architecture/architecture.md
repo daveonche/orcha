@@ -2,7 +2,7 @@
 
 ![Architecture Diagram](./diagrams/architecture-overview.png)
 
-Orcha (Orchestrator Agent) is a developer CLI tool (script-launched, Dockerized, terminal-driven) built on a layered launcher + configuration-as-code architecture. A single host entry script (`.agent/start.sh`) delegates to a Python launcher that manages the full Docker container lifecycle for an aider runtime. Inside the container, workflow orchestration is driven by markdown configuration (`AGENTS.md`) that loads SDLC prompt-library skills on demand, keeping the context window small and token usage minimal. All workflow state persists as git-tracked markdown artifacts under `docs/`.
+Orcha (Orchestration Agent) is a developer CLI tool (script-launched, Dockerized, terminal-driven) built on a layered launcher + configuration-as-code architecture. A single host entry script (`.agent/start.sh`) delegates to a Python launcher that manages the full Docker container lifecycle for an aider runtime. Inside the container, workflow orchestration is driven by markdown configuration (`AGENTS.md`) that loads SDLC prompt-library skills on demand, keeping the context window small and token usage minimal. All workflow state persists as git-tracked markdown artifacts under `docs/`.
 
 ## Core Layers
 
