@@ -43,11 +43,14 @@ Shorthand `#` commands inside a mapped workflow follow the Shorthand commands
 
 **CRITICAL: You have the ability to manage your own context window by issuing aider commands.**
 
-To optimize token usage and maintain focus, load prompt files on demand: when
-you need a specific prompt to answer the user's request, or when the user uses
-a shorthand command, output the corresponding command. Before requesting any
-file that is not already in context, run the Context Hygiene sweep (see below)
-first to free space before spending new tokens.
+To keep token usage and cost at the very minimum, treat context space as a tight budget:
+
+1. **Load on demand:** Load spec references only when a task matches their routing row, and load prompt files on demand: when you need a specific prompt to answer the user's request, or when the user uses a shorthand command, output the corresponding command.
+2. **Map before loading:** Never load a whole repository or large directory at once (such as `/read-only .`). Run one bounded listing or file count command first, then load only the 3 to 5 small, high signal files needed for the overview.
+3. **Work in small batches:** For multi stage tasks or deep dives, load one component or stage at a time instead of loading every target file up front.
+4. **Drop before every new load:** Run the Context Hygiene sweep before every `/read-only` or `/add` request so finished files leave context before new ones enter.
+5. **Prefer read only and bounded output:** Request files with `/read-only` whenever they do not need edits, keep verbose command output redirected to `.log/`, and inspect only status lines or short tails.
+6. **Checkpoint and clear on long runs:** After finishing a stage or story when chat history grows heavy, run `$session-checkpoint` and invite the user to run `/clear` and resume from the minimal reload list.
 
 ## Command Syntax and Mappings
 
@@ -229,11 +232,11 @@ switch, and `$session-checkpoint`:
 3. Note that dropped files remain recoverable from git via
    `/read-only <path>` at any time.
 
-Before outputting any `/read-only` command for a file whose contents are not
-already in the transcript (per Critical Rule 3), run this sweep first and
-announce any droppables with the single `/drop` line, so context is freed
-before new files are loaded. If nothing is droppable, say so in one line and
-proceed with the request.
+Before outputting any `/read-only` or `/add` command for a file whose contents
+are not already in the transcript (per Critical Rule 3), and at every component
+or stage switch, run this sweep first and announce any droppables with the
+single `/drop` line, so context is freed before new files are loaded. If
+nothing is droppable, say so in one line and proceed with the request.
 
 ## Workflow Orchestration Mode
 
