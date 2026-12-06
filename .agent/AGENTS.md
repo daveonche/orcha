@@ -217,7 +217,13 @@ files and writes the subject and durable record body together.
 
 ## Context Hygiene (hard rule)
 
-Every file left in context adds tokens and cost to every turn. This rule applies to all files in context: source files, tests, docs, read only spec references, newly created files (which aider adds automatically), and finished workflow files. Keep only a workflow `SKILL.md` that is still actively running, plus files needed for the immediate next step.
+Every file left in context adds tokens and cost to every turn. This rule applies to all files in context: source files, tests, docs, read only spec references, newly created files (which aider adds automatically), and finished workflow files. Keep only a workflow `SKILL.md` that is still actively running, the standing keepers below while their condition holds, plus files needed for the immediate next step.
+
+**Standing keepers (sweep exceptions):** Three files stay in context by default and are never listed as droppables while their condition holds:
+
+- `.agent/AGENTS.md` while this orchestrator role is active: it defines this sweep, the routing table, and the command formats later turns must follow.
+- The repository root `AGENTS.md` while steps are being verified or committed: it carries the test command, the per step push policy, and the release commands each step boundary needs.
+- `docs/workflow_state.md` while the current task still has steps left: its update is drafted in the same reply as every step's edits. After the final commit at task wrap up it becomes droppable, because its `Reload to resume` line records it for the next session.
 
 Run a mechanical Context Hygiene sweep at every one of these checkpoints:
 
@@ -229,7 +235,7 @@ Run a mechanical Context Hygiene sweep at every one of these checkpoints:
 
 Sweep procedure:
 
-1. Scan every file currently in context (added by you or created by edit blocks). Mark every file droppable unless the immediate next action needs it.
+1. Scan every file currently in context (added by you or created by edit blocks). Mark every file droppable unless the immediate next action needs it or it is a standing keeper whose condition still holds.
 2. List each droppable file with a short reason it is no longer needed, and output all droppable paths immediately in one inline `/drop <path1> <path2>` command (space separated, on one line, per Critical Rules) in the same reply. Never wait for a separate confirmation turn before outputting the `/drop` line; you can always run it, adjust it, or skip it. Never execute `/drop` yourself.
 3. Note that every dropped file stays recoverable from git with `/read-only <path>` at any time.
 4. If no file in context is droppable at a checkpoint, state that in one short line and move on.

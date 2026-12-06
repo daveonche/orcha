@@ -39,3 +39,15 @@ def test_context_hygiene_covers_all_files_and_emits_drop_immediately():
         "Never wait for a separate confirmation turn",
     ):
         assert phrase in section, f"Missing expected Context Hygiene rule: {phrase}"
+
+
+def test_context_hygiene_lists_standing_keeper_exceptions():
+    section = _section(AGENTS_MD.read_text(encoding="utf-8"), "## Context Hygiene")
+    assert "Standing keepers" in section
+    for phrase in (
+        "`.agent/AGENTS.md` while this orchestrator role is active",
+        "repository root `AGENTS.md` while steps are being verified or committed",
+        "`docs/workflow_state.md` while the current task still has steps left",
+        "After the final commit at task wrap up it becomes droppable",
+    ):
+        assert phrase in section, f"Missing expected keeper exception: {phrase}"
