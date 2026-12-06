@@ -1,7 +1,7 @@
 """Story S6.3, Step 2: installer display strings use the new title.
 
 Verifies that scripts/install.sh presents the product as "Orcha
-(Orchestrator Agent)" in its header comment and usage text, and no
+(Orchestration Agent)" in its header comment and usage text, and no
 longer carries the old "AIAssistant" title, per
 docs/analysis/S6.3-story-steps.md Step 2. The "ai-assistant" remote
 identifier is deliberately not asserted here: it is an identifier, not
@@ -16,7 +16,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 INSTALLER = PROJECT_ROOT / "scripts" / "install.sh"
 
-NEW_TITLE = "Orcha (Orchestrator Agent)"
+NEW_TITLE = "Orcha (Orchestration Agent)"
 OLD_TITLE = "AIAssistant"
 
 

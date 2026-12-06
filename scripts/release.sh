@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release automation for the Orcha (Orchestrator Agent) assistant files.
+# Release automation for the Orcha (Orchestration Agent) assistant files.
 #
 # Cuts a release in one command from a main checkout: verifies the
 # repository state, runs a clean-tree preflight of the project's test

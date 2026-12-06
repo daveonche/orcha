@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Orcha (Orchestrator Agent) installer entry point (story S2.1, steps 1-4).
+# Orcha (Orchestration Agent) installer entry point (story S2.1, steps 1-4).
 #
 # Retrieves this script with a single command from inside a project
 # repository, validates the documented host prerequisites (Bash and git),
@@ -61,7 +61,7 @@ usage() {
   cat <<EOF
 Usage: install.sh [options]
 
-Prepare the Orcha (Orchestrator Agent) installation in the
+Prepare the Orcha (Orchestration Agent) installation in the
 current project repository. When .agent/ already exists, the run
 switches to update mode and refreshes the files through this
 repository's git as one reviewable, revertable commit.
