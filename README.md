@@ -1,6 +1,6 @@
-# Orcha (Orchestrator Agent)
+# Orcha (Orchestration Agent)
 
-Orcha (Orchestrator Agent) is a CLI wrapper and pipeline orchestrator for the Aider AI coding assistant. It leverages Docker to run Aider in an isolated, containerized environment, integrating seamlessly with cloud-based LLM providers like OpenRouter, OpenAI, Google AI, and Hugging Face.
+Orcha (Orchestration Agent) is a CLI wrapper and pipeline orchestrator for the Aider AI coding assistant. It leverages Docker to run Aider in an isolated, containerized environment, integrating seamlessly with cloud-based LLM providers like OpenRouter, OpenAI, Google AI, and Hugging Face.
 
 ## Features
 
@@ -99,35 +99,17 @@ away; every assistant launch sets it too when it is still unset (see
 [Commit Message Gate](#commit-message-gate)). Remove it anytime with
 `git config --unset core.hooksPath`.
 
-Configure the environment variables for the target project. The
-launcher reads `.env` from the project root, falling back to
-`.agent/.env`:
-
-```bash
-cp .agent/.env.example .env
-```
-
-Edit `.env` and fill in your `OPENAI_API_KEY`, `OPENROUTER_API_KEY`,
-`GEMINI_API_KEY`, and `HF_TOKEN`.
+Configure the environment variables for the target project as described in
+[Installation](#installation): copy the example file and fill in your keys.
+The launcher reads `.env` from the project root, falling back to
+`.agent/.env`.
 
 Then run `./.agent/start.sh` from that project's directory. The entry
 chain resolves its own paths at runtime, so it behaves exactly as it
 does in a standalone clone.
 
-If you prefer a direct `ai-assistant` command instead, install the `.agent` package in editable mode inside a Python virtual environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .agent
-ai-assistant
-```
-
-> **Note:** Using a virtual environment avoids the PEP 668
-> “externally-managed-environment” error that occurs when trying to
-> install packages directly into a system-managed Python. If you prefer
-> an isolated application install, you can also use
-> `pipx install -e .agent`.
+If you prefer a direct `ai-assistant` command instead, run the same virtual
+environment recipe from [Usage](#usage) inside that project's directory.
 
 #### Per-project customization
 
@@ -330,9 +312,27 @@ Without the flag, the launcher shows spinner progress feedback only while long o
 
 The `.agent` orchestration configuration supports long-running workflow sessions that survive chat resets. Session position is kept in `docs/workflow_state.md`.
 
-1. **Checkpoint anytime:** run `$session-checkpoint` to save the current workflow position (workflow command, current step, last completed step, next action, files in context) to `docs/workflow_state.md`.
+1. **Checkpoint anytime:** run `$session-checkpoint` to save the current workflow position (workflow command, current step, last completed step, next action, a minimal reload list) to `docs/workflow_state.md`.
 2. **Clear the context:** run `/clear` to start a fresh chat without losing your position.
 3. **Resume:** in the fresh session, add the state file to the chat with `/read-only docs/workflow_state.md`; the orchestrator announces where you stopped and asks you to reply `continue` to resume from the checkpoint, or `discard` to clear the recorded state.
+
+## Testing
+
+The test suite lives in `tests/` (`pytest.ini` points there) and covers the
+launcher, the installer, the git hooks, the docs, and the workflow packs. Run
+it with the project's bounded command, which redirects all output into the
+gitignored `.log/` directory and prints only the status line plus pytest's
+summary (`--exitfirst` halts at the first failing test):
+
+```bash
+mkdir -p .log && bash -o pipefail -c "python3 -m pytest --exitfirst 2>&1 | tail -n 50" > .log/pytest.log 2>&1 && { echo OK; tail -n 1 .log/pytest.log; } || { echo FAILED; tail -n 20 .log/pytest.log; }
+```
+
+`OK` prints only when every test passed, and the log's last line is pytest's
+summary; `FAILED` prints the failure tail from `.log/pytest.log`. The suite
+needs Python >=3.12 with `pytest` and `pyyaml` installed; see
+[Release environment](#release-environment) for preparing the virtual
+environment it runs in.
 
 ## Continuous Integration (CI)
 
@@ -395,8 +395,9 @@ command: it verifies the repository state, preflights the test suite on
 the clean tree, bumps the pinned reference across the enforced files
 (`scripts/install.sh`, `README.md`, and the S2.1 test suites), re-runs
 the suite, records the bump as one commit, tags it, and pushes `main`
-and the tag. The CI `release-tag-guard` job then asserts the tag equals
-`DEFAULT_REF`, so a stale pin cannot ship.
+and the tag. The suite's pin consistency test asserts every bumped file
+carries the pin, and the CI `release-tag-guard` job then asserts the tag
+equals `DEFAULT_REF`, so a stale pin cannot ship.
 
 ### Release environment
 
@@ -455,18 +456,33 @@ curl -fsSL https://raw.githubusercontent.com/daveonche/orcha/v2.0.12/scripts/ins
 │   ├── launcher.py          # Python CLI implementation
 │   ├── githooks/
 │   │   └── commit-msg       # Git commit-msg hook (subject format gate)
+│   ├── patch/               # Assistant patch scripts (edit format, repetition guard)
 │   ├── Dockerfile.aider     # Dockerfile for the Aider environment
+│   ├── .dockerignore        # Docker build context exclusions
 │   ├── .env.example         # Template for environment variables
 │   ├── .aider.conf.yml      # Aider configuration
 │   ├── .aider.model.settings.yml
 │   ├── .aiderignore         # Context exclusion rules for aider
-│   ├── workflows/       # Aider prompt library
-│   ├── specs/  # Project-specific coding conventions
+│   ├── workflows/           # Staged prompt packs by category
+│   ├── specs/               # Convention and framework spec packs
 │   └── pyproject.toml       # Optional packaging for the `ai-assistant` command
 ├── .github/
 │   └── workflows/
 │       └── ci.yml           # GitHub Actions CI workflow
-├── docs/                    # Project documentation and analysis
+├── docs/                    # Project documentation and session state
+│   ├── analysis/
+│   ├── architecture/
+│   ├── dependencies/
+│   ├── requirements/
+│   ├── sprints/
+│   ├── verification/
+│   ├── vision/
+│   └── workflow_state.md    # Session state pointer for long workflows
 ├── scripts/                 # Utility scripts
-└── src/                     # Source code
+├── src/                     # Source code
+└── tests/                   # Pytest suite for launcher, installer, hooks, docs, and packs
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

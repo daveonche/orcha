@@ -3,8 +3,8 @@
 Last updated: 2026-12-06
 
 - Task: implement tutorial optimizations, lean context rules, full pack skeletons, and README refresh.
-- Last completed: Stage 2 added tests/test_release_pin_consistency.py, which parses BUMP_FILES from scripts/release.sh and asserts every bumped file carries the DEFAULT_REF pin; suite green; committed and pushed.
-- Next: Stage 3 refresh README.md via the project-README pack: deduplicate the venv recipe and apply the improved structure.
-- Reload to resume: docs/workflow_state.md, README.md, .agent/workflows/documentation/project-README/SKILL.md, .agent/workflows/documentation/project-README/references/templates.md, .agent/specs/references/github-flavored-markdown.md.
+- Last completed: Stage 3 refreshed README.md via the project-README pack: renamed the README and root AGENTS.md titles to Orcha (Orchestration Agent), deduplicated the venv and env recipes, added Testing and License sections, expanded Project Structure from a tracked listing, and noted the pin consistency test; suite green; committed and pushed.
+- Next: $incident-response when an incident is active or a postmortem is due (no queued step).
+- Reload to resume: docs/workflow_state.md.
 
 

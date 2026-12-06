@@ -1,4 +1,4 @@
-# Orcha (Orchestrator Agent) Context
+# Orcha (Orchestration Agent) Context
 
 Agent context for this repository: Orcha, an agent workflow and context
 orchestrator. Aider runs in docker here, and the `.agent/`
