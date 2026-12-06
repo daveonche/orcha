@@ -4,6 +4,7 @@
 
 - Tested With:
   - Aider
+  - LLM: Gemini 4 Neon
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -49,12 +50,12 @@
 ## Gotchas / Sync Notes
 
 - Conditional chain phase: Phase 10 in the project scaffolding chain, Phase 4B.7 in the post-scaffolding chain; always-on cadence, not release-bound.
-- Covers the monitoring/observability TODO item in both chains; release-specific rollback triggers stay in `$deployment-release` STEP 5; incident command and postmortem facilitation is covered by `$incident-response`, whose foundations are this skill's STEP 7.
+- Covers the monitoring/observability TODO item in both chains; release-specific rollback triggers stay in `$deployment-release` STEP 6; incident command and postmortem facilitation is covered by `$incident-response`, whose foundations are this skill's STEP 7.
 - The sentinel line `<!-- sentinel: monitoring/observability -->` must remain the final content line of SKILL.md; the orchestrator quotes it to detect truncated loads.
 
 ## Version
 
-- Current Version: 1.1.3
+- Current Version: 1.1.4
 - Last Updated: 2026-12-06
 - Stability: Experimental
 

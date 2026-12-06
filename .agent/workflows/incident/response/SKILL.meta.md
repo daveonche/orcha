@@ -4,6 +4,7 @@
 
 - Tested With:
   - Aider
+  - LLM: Gemini 4 Neon
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -50,13 +51,13 @@
 
 - Conditional chain phase: Phase 13 in the project scaffolding chain, Phase 5 in the post-scaffolding chain; event driven, runs when an incident is active or a postmortem is due.
 - Covers the Incident response item in both chains' SDLC Coverage sections; on-call rotation and the incident workflow from `$monitoring-observability` STEP 7 are its foundations.
-- Release-specific rollback triggers stay in `$deployment-release` STEP 5; this skill consumes them during mitigation but does not redefine them.
+- Release-specific rollback triggers stay in `$deployment-release` STEP 6; this skill consumes them during mitigation but does not redefine them.
 - Postmortem action items feed the next sprint via `$planning-sprint-story` in the post-scaffolding chain.
 - The sentinel line `<!-- sentinel: incident/response -->` must remain the final content line of SKILL.md; the orchestrator quotes it to detect truncated loads.
 
 ## Version
 
-- Current Version: 1.0.3
+- Current Version: 1.0.4
 - Last Updated: 2026-12-06
 - Stability: Experimental
 

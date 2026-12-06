@@ -979,8 +979,9 @@ entries remain outside the phases:
 | `$core-framework-detection` | Invoked inside Frontend Design (Phase 4B); not run directly |
 | `$session-checkpoint` | Between sessions; records chain position |
 
-`$ci-pipeline` is routed, not chained: a task touching CI/CD files activates
-it via the Conventions Reference Routing row in `.agent/AGENTS.md`.
+`$deployment-release` (Track A) is also routed for per PR CI/CD pipeline tasks
+via the Conventions Reference Routing row in `.agent/AGENTS.md` (paired with
+`.agent/specs/coolify/SKILL.md` when targeting Coolify).
 
 ## SDLC Coverage
 
@@ -988,8 +989,8 @@ Record of SDLC areas covered by this chain's phases and routed skills:
 
 - [x] Unit / component / integration / end-to-end testing (unit: Phase 7B.1 per step; component: Phase 7B.2 per UI story; integration: Phase 7B.3 per story; E2E: Phase 7B.4 at sprint close)
 - [x] Deployment / release workflow (Phase 11, conditional)
-- [x] CI/CD pipeline management (routed: `$ci-pipeline` via `.agent/AGENTS.md`; conventions reference: `.agent/specs/references/ci-cd-best-practices.md`)
-- [x] Monitoring / observability (Phase 10, conditional; deployment-window monitoring: Phase 11 / `$deployment-release` STEP 5)
+- [x] CI/CD pipeline management (routed: `$deployment-release` Track A via `.agent/AGENTS.md`; conventions reference: `.agent/specs/references/ci-cd-best-practices.md`)
+- [x] Monitoring / observability (Phase 10, conditional; deployment-window monitoring: Phase 11 / `$deployment-release` STEP 6)
 - [x] Incident response (Phase 13, conditional; on-call rotation and the incident workflow are foundations in Phase 10 / `$monitoring-observability` STEP 7)
 
 <!-- sentinel: workflows/project-scaffolding-chain -->

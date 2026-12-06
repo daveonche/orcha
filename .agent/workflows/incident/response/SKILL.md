@@ -9,7 +9,7 @@ This role responds to the following commands:
 
 ## Scope
 
-Incident command from detection through postmortem: severity triage, roles, status communication, mitigation coordination, timeline tracking, and blameless postmortem facilitation. NOT for establishing the monitoring stack that detects incidents (use `$monitoring-observability`), release-specific rollback triggers and deployment-window logging (use `$deployment-release` STEP 5), or on-call rotation design (covered by `$monitoring-observability` STEP 7 — this skill consumes its outputs).
+Incident command from detection through postmortem: severity triage, roles, status communication, mitigation coordination, timeline tracking, and blameless postmortem facilitation. NOT for establishing the monitoring stack that detects incidents (use `$monitoring-observability`), release-specific rollback triggers and deployment-window logging (use `$deployment-release` STEP 6), or on-call rotation design (covered by `$monitoring-observability` STEP 7 — this skill consumes its outputs).
 
 Incident response is on-demand: this skill runs when an incident is active or a postmortem is due, not on a cadence.
 

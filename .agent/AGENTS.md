@@ -108,7 +108,7 @@ task touches. Before creating or editing any file, check this mapping:
 | Task touches | Reference to load |
 | :--- | :--- |
 | `.github/workflows/*.yml`/`*.yaml` or any CI/CD config (e.g., `ci.yml`) | `.agent/specs/references/ci-cd-best-practices.md` |
-| CI/CD pipeline design, review, or hardening task (activates the `$ci-pipeline` skill, which loads the CI/CD conventions reference) | `.agent/workflows/ci/pipeline/SKILL.md` |
+| CI/CD pipeline design, review, hardening, or production deployment task (activates `$deployment-release`, which loads the CI/CD conventions reference and Coolify spec pack when matched) | `.agent/workflows/deployment/release/SKILL.md` |
 | `*.sh` scripts | `.agent/specs/references/bash-scripts.md` |
 | `AGENTS.md` files | `.agent/specs/AFM.md` |
 | `*.md` documentation | `.agent/specs/references/github-flavored-markdown.md` |
