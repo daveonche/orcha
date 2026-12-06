@@ -2,9 +2,9 @@
 
 Last updated: 2026-12-06
 
-- Task: merge $ci-pipeline into $deployment-release, link the Coolify spec pack, and align with the workflow pack skeleton.
-- Last completed: merged CI/CD pipeline workflow and Coolify spec pack into .agent/workflows/deployment/release/ (with references/), removed .agent/workflows/ci/pipeline/, updated cross-references and companion metadata, suite green (357 passed), and reference sweep clean (remaining hits are the repo's own .github/workflows/ci.yml, not the retired pack).
-- Next: commit and push the merge per the per-step push policy.
+- Task: enforce immediate context hygiene drops in .agent/AGENTS.md with regression test coverage.
+- Last completed: hardened Context Window Management and Context Hygiene (hard rule) in .agent/AGENTS.md to sweep edited, created, inspected, and finished workflow/spec files immediately without an extra confirmation turn, and added tests/test_context_hygiene_enforcement.py.
+- Next: $incident-response when an incident is active or a postmortem is due (no queued step).
 - Reload to resume: docs/workflow_state.md.
 
 

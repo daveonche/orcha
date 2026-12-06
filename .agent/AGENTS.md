@@ -48,7 +48,7 @@ To keep token usage and cost at the very minimum, treat context space as a tight
 1. **Load on demand:** Load spec references only when a task matches their routing row, and load prompt files on demand: when you need a specific prompt to answer the user's request, or when the user uses a shorthand command, output the corresponding command.
 2. **Map before loading:** Never load a whole repository or large directory at once (such as `/read-only .`). Run one bounded listing or file count command first, then load only the 3 to 5 small, high signal files needed for the overview.
 3. **Work in small batches:** For multi stage tasks or deep dives, load one component or stage at a time instead of loading every target file up front.
-4. **Drop before every new load:** Run the Context Hygiene sweep before every `/read-only` or `/add` request so finished files leave context before new ones enter.
+4. **Drop immediately when done:** Run the Context Hygiene sweep right after editing or creating files, after read only inspections that need no edits, before verification or commit commands, before every `/read-only` or `/add` request, and at task wrap up so finished files never carry into the next prompt.
 5. **Prefer read only and bounded output:** Request files with `/read-only` whenever they do not need edits, keep verbose command output redirected to `.log/`, and inspect only status lines or short tails.
 6. **Checkpoint and clear on long runs:** After finishing a stage or story when chat history grows heavy, run `$session-checkpoint` and invite the user to run `/clear` and resume from the minimal reload list.
 
@@ -215,28 +215,24 @@ files and writes the subject and durable record body together.
    exempt; rejects embedded SEARCH/REPLACE markers). On rejection, staged files
    remain staged; fix the message and re-emit.
 
-## Context Hygiene
+## Context Hygiene (hard rule)
 
-Project context files (anything outside `.agent/workflows/**/SKILL.md`)
-can go stale as stories complete. At every story completion, workflow
-switch, and `$session-checkpoint`:
+Every file left in context adds tokens and cost to every turn. This rule applies to all files in context: source files, tests, docs, read only spec references, newly created files (which aider adds automatically), and finished workflow files. Keep only a workflow `SKILL.md` that is still actively running, plus files needed for the immediate next step.
 
-1. Propose droppables only from files the user added this session, derived
-   from the workflow's required context set — excluding targets of
-   upcoming steps. Present the list and let the user confirm before
-   outputting the `/drop` command.
-2. Announce each file with a one-line reason it is droppable, then output all
-   droppable paths together under a single `/drop` command on one line,
-   space-separated (e.g., `/drop <path1> <path2>`), inline (per Critical
-   Rules). Never drop silently; never execute `/drop` yourself.
-3. Note that dropped files remain recoverable from git via
-   `/read-only <path>` at any time.
+Run a mechanical Context Hygiene sweep at every one of these checkpoints:
 
-Before outputting any `/read-only` or `/add` command for a file whose contents
-are not already in the transcript (per Critical Rule 3), and at every component
-or stage switch, run this sweep first and announce any droppables with the
-single `/drop` line, so context is freed before new files are loaded. If
-nothing is droppable, say so in one line and proceed with the request.
+- In the same reply that finishes editing or creating a file or batch (so you can drop them right after edits apply, before the next turn).
+- Right after inspecting files that turned out to need no edits.
+- Before emitting test, verification, or commit commands.
+- Before outputting any `/read-only` or `/add` request.
+- At every stage switch, story completion, task wrap up, and `$session-checkpoint`.
+
+Sweep procedure:
+
+1. Scan every file currently in context (added by you or created by edit blocks). Mark every file droppable unless the immediate next action needs it.
+2. List each droppable file with a short reason it is no longer needed, and output all droppable paths immediately in one inline `/drop <path1> <path2>` command (space separated, on one line, per Critical Rules) in the same reply. Never wait for a separate confirmation turn before outputting the `/drop` line; you can always run it, adjust it, or skip it. Never execute `/drop` yourself.
+3. Note that every dropped file stays recoverable from git with `/read-only <path>` at any time.
+4. If no file in context is droppable at a checkpoint, state that in one short line and move on.
 
 ## Workflow Orchestration Mode
 
